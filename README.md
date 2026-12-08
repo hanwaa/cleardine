@@ -1,68 +1,78 @@
-# ClearDine — Setup Guide
+# ClearDine
 
-> **Live Demo:** [https://cleardine.vercel.app](https://cleardine.vercel.app)  
-> **Repository:** [https://github.com/ZynxZyn/cleardine](https://github.com/ZynxZyn/cleardine)
+A digital menu kiosk that makes ordering food honest and comfortable: clear portions, visible allergens, health colour labels and a live estimate of how busy the kitchen is.
 
----
+**Live:** [cleardine.vercel.app](https://cleardine.vercel.app)
 
-## Prasyarat Sistem
+<img src="docs/screenshot.webp" alt="ClearDine menu screen" width="320" />
 
-Sebelum menjalankan aplikasi, pastikan komputer Anda telah terinstall:
-- **Node.js** (versi `18.0.0` atau lebih baru) — [Unduh di sini](https://nodejs.org/)
-- **npm** (otomatis terinstall bersama Node.js)
-- **Git** — [Unduh di sini](https://git-scm.com/)
+The interface is in Indonesian and is designed for a phone-sized or kiosk screen.
 
----
+## Why
 
-## Panduan Jalankan Aplikasi di Lokal
+Ordering from a menu is hard when you are elderly, on a diet or have a food allergy: portion sizes are vague, ingredients are hidden, and you often have to ask the staff. ClearDine puts that information on the menu itself.
 
-### 1. Kloning Repositori
-Buka Terminal / Command Prompt (CMD), lalu jalankan:
+## Features
+
+- **Smart search**: type what you are looking for instead of scrolling through the whole menu.
+- **Measured portions**: weight in grams and number of pieces for every dish.
+- **Allergen warnings**: ingredients and seasonings listed openly, with allergen badges.
+- **Kitchen queue**: each restaurant shows whether its kitchen is *normal*, *busy* or *very busy*, with the extra waiting time in minutes.
+- **Health colour labels**, with a filter:
+  - green: safe and elderly-friendly (low sodium, soft texture)
+  - orange: needs attention (high sugar or sodium, hard texture)
+  - blue: special diets (keto, vegan, plant-based)
+  - pink: contains allergens
+- **Nutrition panel** in each dish's detail view.
+- **Cart and checkout** with a choice of payment method (e-wallet, bank transfer or cash) and an order confirmation screen.
+- A **guide page** that explains the labels before ordering.
+
+## Pages
+
+| Route | Page |
+| --- | --- |
+| `/` | Landing page |
+| `/guide` | How to read the labels |
+| `/order` | Choose a restaurant |
+| `/restaurant/:id` | Menu, search, filters and cart |
+| `/order-confirm` | Order confirmation |
+
+## Tech stack
+
+- React 18 and React Router 6
+- Vite
+- Plain CSS with CSS variables
+- Deployed on Vercel
+
+Restaurant and menu data is mock data in `src/api/data.js`, read through small async functions in `src/api/api.js`, so it can be swapped for a real API later without changing the pages. Payment is a demo; no real transaction happens.
+
+## Getting started
+
+Requires Node.js 18 or newer.
 
 ```bash
-git clone https://github.com/ZynxZyn/cleardine.git
+git clone https://github.com/hanwaa/cleardine.git
 cd cleardine
-```
-
-### 2. Install Dependensi
-Jalankan perintah berikut untuk mengunduh seluruh dependensi:
-
-```bash
 npm install
-```
-
-### 3. Jalankan Server Lokal (Development)
-Jalankan aplikasi di mode lokal:
-
-```bash
 npm run dev
 ```
 
-Buka browser Anda dan akses alamat berikut:
+Open [http://localhost:5173](http://localhost:5173).
 
-```text
-http://localhost:5173
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serve the build locally |
+
+## Project structure
+
 ```
-
----
-
-## Perintah Lainnya (Build & Preview)
-
-- **Uji Kompilasi Produksi (Build):**
-  ```bash
-  npm run build
-  ```
-
-- **Pratinjau Hasil Build (Preview):**
-  ```bash
-  npm run preview
-  ```
-
----
-
-## Tech Stack
-- **Framework**: React.js (v18+)
-- **Build Tool**: Vite
-- **Router**: React Router DOM (v6)
-- **Styling**: Vanilla CSS (CSS Variables)
-- **Deployment**: Vercel
+src/
+├ pages/        Landing, Guide, Home (restaurant list), Menu, OrderConfirm
+├ components/   MenuCard, DetailModal, NutritionPanel, AllergenBadge, ColorFilter,
+│               KitchenStatus, CartBar, CartDrawer, PaymentModal, SearchBar, ...
+├ api/          mock data and async accessors
+└ utils/        kitchen status levels
+public/images/  dish photos
+```
